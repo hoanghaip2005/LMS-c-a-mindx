@@ -52,9 +52,8 @@ window.handleAddClass = async () => {
     let users = await getData("users");
     let students = users.filter((x) => x.role == "student");
 
-    let selectedStudent = document
-        .querySelector(".form-control.studentcode")
-        .split(";");
+    const studentElm = document.querySelector(".form-control.studentcode");
+    let selectedStudent = studentElm?.value ? studentElm.value.split(";") : [];
     let selectedStudentLst = students
         .filter((x) => selectedStudent.includes(x.studentCode))
         .map((x) => {
